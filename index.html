@@ -11,15 +11,14 @@
       --deep-gold: #D4AF37; 
       --shadow-gold: #AA7C11; 
       --bright-gold: #F3E5AB; 
-      --bg-blue: #318CE7; 
-      --strong-blue: #002654; 
+      --bg-purple: #66023C; 
       --safe-bottom: env(safe-area-inset-bottom);
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-blue);
+      background-color: var(--bg-purple);
       color: var(--deep-gold);
       font-family: 'Russo One', sans-serif;
       height: 100%;
@@ -51,32 +50,32 @@
     .sticky-top {
       flex-shrink: 0;
       padding: 15px 10px 10px;
-      background: var(--bg-blue);
+      background: var(--bg-purple);
       z-index: 10;
       border-bottom: 2px solid var(--shadow-gold);
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
     }
 
     .player-header { margin-bottom: 15px; }
-    .line-1 { font-size: 20px; letter-spacing: 2px; text-transform: uppercase; display: block; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .line-1 { font-size: 20px; letter-spacing: 2px; text-transform: uppercase; display: block; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
     
     .line-2 { 
       font-size: 10px; 
       letter-spacing: 1.5px; 
-      color: var(--strong-blue); 
+      color: var(--deep-gold); 
       display: flex; 
       align-items: center; 
       justify-content: center; 
       gap: 5px;
       margin-top: 4px; 
-      text-shadow: 0px 1px 1px rgba(255,255,255,0.3);
+      text-shadow: 0px 1px 2px rgba(0,0,0,0.6);
       text-transform: uppercase;
     }
     .fleur-icon {
       font-size: 12px;
-      color: var(--strong-blue);
-      filter: drop-shadow(0px 1px 0px rgba(255,255,255,0.4));
+      color: var(--deep-gold);
+      filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.6));
     }
 
     .album-art {
@@ -87,7 +86,7 @@
       border: 2px solid var(--deep-gold);
       margin: 0 auto 20px; 
       display: block;
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5), 0 0 12px rgba(212, 175, 55, 0.4);
     }
 
     /* --- THE HUB: 60% CONTROLS | 40% INFO --- */
@@ -197,13 +196,13 @@
     .playlist-area {
       flex-grow: 1;
       overflow-y: auto;
-      background: #1e72ca; 
+      background: var(--bg-purple); 
       padding-bottom: var(--safe-bottom);
     }
 
     .track {
       padding: 16px 15px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -213,17 +212,17 @@
 
     .track:hover { background: rgba(255, 255, 255, 0.05); }
     .track.active { 
-      background: rgba(0, 0, 0, 0.25); 
+      background: rgba(0, 0, 0, 0.3); 
       border-left: 4px solid var(--deep-gold);
-      box-shadow: inset 3px 0 6px rgba(0,0,0,0.2);
+      box-shadow: inset 3px 0 6px rgba(0,0,0,0.3);
     }
 
     .track-meta { display: flex; justify-content: space-between; align-items: center; }
-    .track-name { font-size: 11px; color: var(--bright-gold); text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+    .track-name { font-size: 11px; color: var(--bright-gold); text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
     .track.active .track-name { color: var(--deep-gold); font-weight: bold; text-shadow: 0 0 4px rgba(212,175,55,0.3); }
     .track-badge { font-size: 8px; color: var(--deep-gold); display: none; }
     .track.active .track-badge { display: inline; text-shadow: 1px 1px 1px rgba(0,0,0,0.5); }
-    .track-duration { font-size: 10px; opacity: 0.9; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+    .track-duration { font-size: 10px; opacity: 0.9; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.4); }
 
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-thumb { background: var(--deep-gold); border-radius: 2px; }
@@ -277,16 +276,16 @@
   }
 
   const tracks = [
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/01_Sahir%20Qawi%20Intro.mp3', title: '01. SAHIR QAWI INTRO' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/02_Sandalwood%20&%20Spices.mp3', title: '02. SANDALWOOD & SPICES' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/03_Midnight%20Caravan.mp3', title: '03. MIDNIGHT CARAVAN' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/04_Velvet%20Horizon.mp3', title: '04. VELVET HORIZON' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/05_Whispers%20of%20the%20Dunes.mp3', title: '05. WHISPERS OF THE DUNES' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/06_Desert%20frequencies.mp3', title: '06. DESERT FREQUENCIES' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/07_Crescent%20Moon.mp3', title: '07. CRESCENT MOON' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/08_Dates%20&%20Coffee.mp3', title: '08. DATES & COFFEE' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/09_Jasmine%20Nights.mp3', title: '09. JASMINE NIGHTS' },
-    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/10_Echoes%20of%20%20Darbuka.mp3', title: '10. ECHOES OF DARBUKA' }
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/01_Sahir%20Qawi%20Intro.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/02_Sandalwood%20&%20Spices.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/03_Midnight%20Caravan.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/04_Velvet%20Horizon.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/05_Whispers%20of%20the%20Dunes.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/06_Desert%20frequencies.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/07_Crescent%20Moon.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/08_Dates%20&%20Coffee.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/09_Jasmine%20Nights.mp3', title: 'SAHIR QAWI MUSIC' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/10_Echoes%20of%20%20Darbuka.mp3', title: 'SAHIR QAWI MUSIC' }
   ];
 
   let currentTrackIndex = -1;
