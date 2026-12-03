@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>SAHIR QAWI - ARABIC TUNES</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Russo+One&display=swap');
+
+    :root {
+      --deep-gold: #D4AF37; 
+      --shadow-gold: #AA7C11; 
+      --bright-gold: #F3E5AB; 
+      --bg-blue: #318CE7; 
+      --strong-blue: #002654; 
+      --safe-bottom: env(safe-area-inset-bottom);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-blue);
+      color: var(--deep-gold);
+      font-family: 'Russo One', sans-serif;
+      height: 100%;
+      width: 100vw;
+      overflow: hidden; 
+      overscroll-behavior: none;
+    }
+
+    body { display: flex; flex-direction: column; }
+
+    /* Mobile Experience Banner Link Style */
+    .mobile-link-banner {
+      display: block;
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--bright-gold);
+      text-decoration: none;
+      font-size: 10px;
+      padding: 8px 5px;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--shadow-gold);
+      text-align: center;
+      transition: background 0.2s;
+    }
+    .mobile-link-banner:hover {
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+    }
+
+    .sticky-top {
+      flex-shrink: 0;
+      padding: 15px 10px 10px;
+      background: var(--bg-blue);
+      z-index: 10;
+      border-bottom: 2px solid var(--shadow-gold);
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .player-header { margin-bottom: 15px; }
+    .line-1 { font-size: 20px; letter-spacing: 2px; text-transform: uppercase; display: block; color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    
+    .line-2 { 
+      font-size: 10px; 
+      letter-spacing: 1.5px; 
+      color: var(--strong-blue); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      gap: 5px;
+      margin-top: 4px; 
+      text-shadow: 0px 1px 1px rgba(255,255,255,0.3);
+      text-transform: uppercase;
+    }
+    .fleur-icon {
+      font-size: 12px;
+      color: var(--strong-blue);
+      filter: drop-shadow(0px 1px 0px rgba(255,255,255,0.4));
+    }
+
+    .album-art {
+      width: 182px; 
+      height: 182px; 
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid var(--deep-gold);
+      margin: 0 auto 20px; 
+      display: block;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4), 0 0 12px rgba(212, 175, 55, 0.4);
+    }
+
+    /* --- THE HUB: 60% CONTROLS | 40% INFO --- */
+    .now-playing-display {
+      margin-bottom: 5px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.35); 
+      border: 1px solid var(--deep-gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      min-height: 65px;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 6px;
+      width: 60%;
+      justify-content: center;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .inline-nav {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.1), rgba(0,0,0,0.2));
+      border: 1px solid var(--deep-gold);
+      color: var(--deep-gold);
+      font-family: 'Russo One', sans-serif;
+      font-size: 15px;
+      width: 38px;
+      height: 38px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.2s ease;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.5);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .inline-nav:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .play-pause-inline {
+      border-color: var(--bright-gold);
+      color: var(--bright-gold);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.25), rgba(0,0,0,0.3));
+      font-size: 18px;
+      width: 44px;
+      height: 44px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 5px rgba(212, 175, 55, 0.2);
+    }
+
+    .loop-btn { font-size: 16px; }
+    .loop-btn.loop-active {
+      border-color: var(--bright-gold);
+      color: var(--bright-gold);
+      background: rgba(212, 175, 55, 0.35);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.6), inset 0 1px 3px rgba(255,255,255,0.2);
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 4px rgba(212, 175, 55, 0.4); }
+      50% { box-shadow: 0 0 14px rgba(212, 175, 55, 0.8); }
+    }
+
+    .title-container {
+      flex-grow: 1;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      border-left: 1px solid rgba(212, 175, 55, 0.4);
+      padding-left: 12px;
+    }
+
+    .meta-line { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 3px; }
+    .time-left { font-size: 9px; color: var(--bright-gold); font-variant-numeric: tabular-nums; letter-spacing: 1px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+    .mini-viz { display: none; align-items: flex-end; gap: 2px; height: 10px; }
+
+    .bar {
+      width: 2px;
+      background: var(--deep-gold);
+      box-shadow: 0 0 4px var(--deep-gold);
+      animation: bounce 0.6s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { height: 2px; }
+      50% { height: 10px; }
+    }
+    .bar:nth-child(2) { animation-delay: 0.1s; }
+    .bar:nth-child(3) { animation-delay: 0.2s; }
+
+    .paused .bar { animation-play-state: paused !important; }
+    #current-track-title { font-size: 9px; color: #fff; text-transform: uppercase; line-height: 1.2; text-shadow: 1px 1px 2px rgba(0,0,0,0.6); }
+
+    audio { display: none !important; }
+
+    .playlist-area {
+      flex-grow: 1;
+      overflow-y: auto;
+      background: #1e72ca; 
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .track {
+      padding: 16px 15px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background 0.2s;
+    }
+
+    .track:hover { background: rgba(255, 255, 255, 0.05); }
+    .track.active { 
+      background: rgba(0, 0, 0, 0.25); 
+      border-left: 4px solid var(--deep-gold);
+      box-shadow: inset 3px 0 6px rgba(0,0,0,0.2);
+    }
+
+    .track-meta { display: flex; justify-content: space-between; align-items: center; }
+    .track-name { font-size: 11px; color: var(--bright-gold); text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+    .track.active .track-name { color: var(--deep-gold); font-weight: bold; text-shadow: 0 0 4px rgba(212,175,55,0.3); }
+    .track-badge { font-size: 8px; color: var(--deep-gold); display: none; }
+    .track.active .track-badge { display: inline; text-shadow: 1px 1px 1px rgba(0,0,0,0.5); }
+    .track-duration { font-size: 10px; opacity: 0.9; color: #ffffff; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--deep-gold); border-radius: 2px; }
+  </style>
+</head>
+<body id="main-body">
+
+  <!-- Mobile experience banner with designated ID -->
+  <a id="mobile-banner" href="https://htmlpreview.github.io/?https://github.com/SahirQawi/Arabic-Tunes/blob/main/index.html" target="_blank" class="mobile-link-banner">
+    USING A PHONE? CLICK HERE FOR THE BEST FULL SCREEN EXPERIENCE 📱
+  </a>
+
+  <div class="sticky-top">
+    <div class="player-header">
+      <span class="line-1">SAHIR QAWI</span>
+      <span class="line-2"><span class="fleur-icon">⚜️</span> Arabic Tunes <span class="fleur-icon">⚜️</span></span>
+    </div>
+
+    <img src="https://i.postimg.cc/XJkC2HD8/1.jpg" alt="Art" class="album-art">
+
+    <div class="now-playing-display" id="display-box">
+      <div class="btn-group">
+        <button class="inline-nav" onclick="prevTrack()">«</button>
+        <button class="inline-nav play-pause-inline" id="main-play-btn" onclick="masterPlay()">▶</button>
+        <button class="inline-nav loop-btn" id="loop-btn" onclick="toggleLoop()">↻</button>
+        <button class="inline-nav" onclick="nextTrack()">»</button>
+      </div>
+      
+      <div class="title-container">
+        <div class="meta-line">
+          <span class="time-left" id="time-remaining">0:00</span>
+          <div class="mini-viz" id="mini-viz">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+        <span id="current-track-title">CLICK PLAY TO START</span>
+      </div>
+    </div>
+
+    <audio id="main-audio" playsinline></audio>
+  </div>
+
+  <div class="playlist-area" id="playlist-container"></div>
+
+<script>
+  // Dynamic script to check url and hide banner on standalone launch
+  if (window.location.href.includes("htmlpreview.github.io")) {
+    document.getElementById("mobile-banner").style.display = "none";
+  }
+
+  const tracks = [
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/01_Sahir%20Qawi%20Intro.mp3', title: '01. SAHIR QAWI INTRO' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/02_Sandalwood%20&%20Spices.mp3', title: '02. SANDALWOOD & SPICES' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/03_Midnight%20Caravan.mp3', title: '03. MIDNIGHT CARAVAN' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/04_Velvet%20Horizon.mp3', title: '04. VELVET HORIZON' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/05_Whispers%20of%20the%20Dunes.mp3', title: '05. WHISPERS OF THE DUNES' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/06_Desert%20frequencies.mp3', title: '06. DESERT FREQUENCIES' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/07_Crescent%20Moon.mp3', title: '07. CRESCENT MOON' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/08_Dates%20&%20Coffee.mp3', title: '08. DATES & COFFEE' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/09_Jasmine%20Nights.mp3', title: '09. JASMINE NIGHTS' },
+    { url: 'https://github.com/SahirQawi/Arabic-Tunes/raw/refs/heads/main/10_Echoes%20of%20%20Darbuka.mp3', title: '10. ECHOES OF DARBUKA' }
+  ];
+
+  let currentTrackIndex = -1;
+  const audio = document.getElementById('main-audio');
+  const playlistDiv = document.getElementById('playlist-container');
+  const trackTitleDisplay = document.getElementById('current-track-title');
+  const timeRemainingDisplay = document.getElementById('time-remaining');
+  const playBtn = document.getElementById('main-play-btn');
+  const loopBtn = document.getElementById('loop-btn');
+  const miniViz = document.getElementById('mini-viz');
+  const body = document.getElementById('main-body');
+
+  function formatTime(seconds) {
+    if (isNaN(seconds) || seconds === Infinity || seconds < 0) return '0:00';
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+    return min + ":" + (sec < 10 ? "0" : "") + sec;
+  }
+
+  function updateStatus() {
+    if (currentTrackIndex !== -1) {
+      trackTitleDisplay.innerText = tracks[currentTrackIndex].title;
+      miniViz.style.display = 'flex';
+      if (audio.paused) {
+        body.classList.add('paused');
+        playBtn.innerText = '▶';
+      } else {
+        body.classList.remove('paused');
+        playBtn.innerText = 'II';
+      }
+    }
+  }
+
+  audio.ontimeupdate = () => {
+    if (audio.duration) {
+      const remaining = Math.max(0, audio.duration - audio.currentTime);
+      timeRemainingDisplay.innerText = formatTime(remaining);
+    }
+  };
+
+  function buildPlaylist() {
+    playlistDiv.innerHTML = '';
+    tracks.forEach((track, index) => {
+      const isActive = index === currentTrackIndex;
+      const trackEl = document.createElement('div');
+      trackEl.className = `track ${isActive ? 'active' : ''}`;
+      trackEl.innerHTML = `
+        <div class="track-meta">
+          <span class="track-name">${track.title}</span>
+          <span class="track-duration" id="dur-${index}">${track.duration || '--:--'}</span>
+        </div>
+        <span class="track-badge">[ NOW PLAYING ]</span>
+      `;
+      trackEl.onclick = () => playTrack(index);
+      playlistDiv.appendChild(trackEl);
+
+      if (!track.duration) {
+        const tempAudio = new Audio(track.url);
+        tempAudio.onloadedmetadata = () => {
+          track.duration = formatTime(tempAudio.duration);
+          const dEl = document.getElementById(`dur-${index}`);
+          if (dEl) dEl.innerText = track.duration;
+        };
+      }
+    });
+  }
+
+  function masterPlay() {
+    if (currentTrackIndex === -1) playTrack(0);
+    else audio.paused ? audio.play() : audio.pause();
+  }
+
+  function toggleLoop() {
+    audio.loop = !audio.loop;
+    if (audio.loop) {
+      loopBtn.classList.add('loop-active');
+    } else {
+      loopBtn.classList.remove('loop-active');
+    }
+  }
+
+  function playTrack(index) {
+    if (index < 0 || index >= tracks.length) return;
+    if (currentTrackIndex === index) { masterPlay(); return; }
+    currentTrackIndex = index;
+    audio.src = tracks[currentTrackIndex].url;
+    audio.play();
+    updateStatus();
+    buildPlaylist();
+  }
+
+  function nextTrack() { playTrack((currentTrackIndex + 1) % tracks.length); }
+  function prevTrack() { playTrack((currentTrackIndex - 1 + tracks.length) % tracks.length); }
+
+  audio.onplay = updateStatus;
+  audio.onpause = updateStatus;
+  audio.onended = () => {
+    if (!audio.loop) {
+      nextTrack();
+    }
+  };
+
+  buildPlaylist();
+</script>
+</body>
+</html>
